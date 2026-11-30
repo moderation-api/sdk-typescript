@@ -4,6 +4,9 @@
 
 export * from "./authentication-error.js";
 export * from "./bad-request-error.js";
+export * from "./channel-guideline.js";
+export * from "./channel-policy.js";
+export * from "./channel-wordlist.js";
 export * from "./channel.js";
 export * from "./conflict-error.js";
 export * from "./error-issue.js";
@@ -19,4 +22,7 @@ export * from "./queue-item.js";
 export * from "./queue-with-counts.js";
 export * from "./queue.js";
 export * from "./rate-limit-error.js";
+export * from "./rule-condition.js";
+export * from "./rule-field.js";
+export * from "./rule.js";
 export * from "./security.js";

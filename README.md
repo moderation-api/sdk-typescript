@@ -416,6 +416,22 @@ Create the organization client only where you manage projects and channels, for 
 * [delete](docs/sdks/channels/README.md#delete) - Delete a channel
 * [duplicate](docs/sdks/channels/README.md#duplicate) - Duplicate a channel
 
+#### [Channels.Guidelines](docs/sdks/guidelines/README.md)
+
+* [retrieve](docs/sdks/guidelines/README.md#retrieve) - Get channel guidelines
+* [update](docs/sdks/guidelines/README.md#update) - Update channel guidelines
+
+#### [Channels.Policies](docs/sdks/policies/README.md)
+
+* [retrieve](docs/sdks/policies/README.md#retrieve) - Get channel policies
+* [update](docs/sdks/policies/README.md#update) - Update channel policies
+* [upgrade](docs/sdks/policies/README.md#upgrade) - Upgrade a channel policy
+
+#### [Channels.Wordlists](docs/sdks/wordlists/README.md)
+
+* [retrieve](docs/sdks/wordlists/README.md#retrieve) - Get channel wordlists
+* [update](docs/sdks/wordlists/README.md#update) - Update channel wordlists
+
 ### [Content](docs/sdks/content/README.md)
 
 * [reject](docs/sdks/content/README.md#reject) - Reject content
@@ -452,6 +468,16 @@ Create the organization client only where you manage projects and channels, for 
 * [resolveMany](docs/sdks/items/README.md#resolvemany) - Resolve queue items
 * [unresolve](docs/sdks/items/README.md#unresolve) - Unresolve a queue item
 
+### [Rules](docs/sdks/rules/README.md)
+
+* [list](docs/sdks/rules/README.md#list) - List rules
+* [create](docs/sdks/rules/README.md#create) - Create a rule
+* [retrieve](docs/sdks/rules/README.md#retrieve) - Get a rule
+* [update](docs/sdks/rules/README.md#update) - Update a rule
+* [delete](docs/sdks/rules/README.md#delete) - Delete a rule
+* [fields](docs/sdks/rules/README.md#fields) - Get rule fields
+* [simulate](docs/sdks/rules/README.md#simulate) - Simulate rules
+
 ### [Webhooks](docs/sdks/webhooks/README.md)
 
 * [list](docs/sdks/webhooks/README.md#list) - List webhooks
@@ -470,6 +496,7 @@ Create the organization client only where you manage projects and channels, for 
 * [create](docs/sdks/wordlist/README.md#create) - Create wordlist
 * [retrieve](docs/sdks/wordlist/README.md#retrieve) - Get wordlist
 * [update](docs/sdks/wordlist/README.md#update) - Update wordlist
+* [delete](docs/sdks/wordlist/README.md#delete) - Delete wordlist
 * [getEmbeddingStatus](docs/sdks/wordlist/README.md#getembeddingstatus) - Get embedding status
 
 #### [Wordlist.Words](docs/sdks/words/README.md)
@@ -519,9 +546,16 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`channelsCreate`](docs/sdks/channels/README.md#create) - Create a channel
 - [`channelsDelete`](docs/sdks/channels/README.md#delete) - Delete a channel
 - [`channelsDuplicate`](docs/sdks/channels/README.md#duplicate) - Duplicate a channel
+- [`channelsGuidelinesRetrieve`](docs/sdks/guidelines/README.md#retrieve) - Get channel guidelines
+- [`channelsGuidelinesUpdate`](docs/sdks/guidelines/README.md#update) - Update channel guidelines
 - [`channelsList`](docs/sdks/channels/README.md#list) - List channels
+- [`channelsPoliciesRetrieve`](docs/sdks/policies/README.md#retrieve) - Get channel policies
+- [`channelsPoliciesUpdate`](docs/sdks/policies/README.md#update) - Update channel policies
+- [`channelsPoliciesUpgrade`](docs/sdks/policies/README.md#upgrade) - Upgrade a channel policy
 - [`channelsRetrieve`](docs/sdks/channels/README.md#retrieve) - Get a channel
 - [`channelsUpdate`](docs/sdks/channels/README.md#update) - Update a channel
+- [`channelsWordlistsRetrieve`](docs/sdks/wordlists/README.md#retrieve) - Get channel wordlists
+- [`channelsWordlistsUpdate`](docs/sdks/wordlists/README.md#update) - Update channel wordlists
 - [`contentAllow`](docs/sdks/content/README.md#allow) - Allow content
 - [`contentReject`](docs/sdks/content/README.md#reject) - Reject content
 - [`contentSubmit`](docs/sdks/content/README.md#submit) - Submit content
@@ -540,6 +574,13 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`queueItemsUnresolve`](docs/sdks/items/README.md#unresolve) - Unresolve a queue item
 - [`queueList`](docs/sdks/queue/README.md#list) - List queues
 - [`queueRetrieve`](docs/sdks/queue/README.md#retrieve) - Get a queue
+- [`rulesCreate`](docs/sdks/rules/README.md#create) - Create a rule
+- [`rulesDelete`](docs/sdks/rules/README.md#delete) - Delete a rule
+- [`rulesFields`](docs/sdks/rules/README.md#fields) - Get rule fields
+- [`rulesList`](docs/sdks/rules/README.md#list) - List rules
+- [`rulesRetrieve`](docs/sdks/rules/README.md#retrieve) - Get a rule
+- [`rulesSimulate`](docs/sdks/rules/README.md#simulate) - Simulate rules
+- [`rulesUpdate`](docs/sdks/rules/README.md#update) - Update a rule
 - [`webhooksCreate`](docs/sdks/webhooks/README.md#create) - Create a webhook
 - [`webhooksDelete`](docs/sdks/webhooks/README.md#delete) - Delete a webhook
 - [`webhookSecretRetrieve`](docs/sdks/webhooksecret/README.md#retrieve) - Get the webhook signing secret
@@ -547,6 +588,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`webhooksRetrieve`](docs/sdks/webhooks/README.md#retrieve) - Get a webhook
 - [`webhooksUpdate`](docs/sdks/webhooks/README.md#update) - Update a webhook
 - [`wordlistCreate`](docs/sdks/wordlist/README.md#create) - Create wordlist
+- [`wordlistDelete`](docs/sdks/wordlist/README.md#delete) - Delete wordlist
 - [`wordlistGetEmbeddingStatus`](docs/sdks/wordlist/README.md#getembeddingstatus) - Get embedding status
 - [`wordlistList`](docs/sdks/wordlist/README.md#list) - List wordlists
 - [`wordlistRetrieve`](docs/sdks/wordlist/README.md#retrieve) - Get wordlist
@@ -714,7 +756,7 @@ run();
 * [`ModerationAPIError`](./src/models/errors/moderation-api-error.ts): The base class for HTTP error responses.
   * [`AuthenticationError`](./src/models/errors/authentication-error.ts): The API key is missing, invalid or revoked. Status code `401`.
   * [`RateLimitError`](./src/models/errors/rate-limit-error.ts): Too many requests. Retry after the number of seconds in the `Retry-After` header. Status code `429`.
-  * [`BadRequestError`](./src/models/errors/bad-request-error.ts): The request is malformed or a parameter is invalid. Status code `400`. *
+  * [`NotFoundError`](./src/models/errors/not-found-error.ts): The resource does not exist or the key cannot see it. Status code `404`. *
 
 <details><summary>Less common errors (10)</summary>
 
@@ -729,10 +771,10 @@ run();
 
 
 **Inherit from [`ModerationAPIError`](./src/models/errors/moderation-api-error.ts)**:
-* [`NotFoundError`](./src/models/errors/not-found-error.ts): The resource does not exist or the key cannot see it. Status code `404`. Applicable to 44 of 58 methods.*
-* [`PermissionDeniedError`](./src/models/errors/permission-denied-error.ts): The API key cannot do this, or the plan limit for this resource is reached. Status code `403`. Applicable to 36 of 58 methods.*
-* [`InternalServerError`](./src/models/errors/internal-server-error.ts): Something went wrong on our side. Retry with backoff. Status code `500`. Applicable to 23 of 58 methods.*
-* [`ConflictError`](./src/models/errors/conflict-error.ts): The request conflicts with the current state of a resource. Status code `409`. Applicable to 2 of 58 methods.*
+* [`BadRequestError`](./src/models/errors/bad-request-error.ts): The request is malformed or a parameter is invalid. Status code `400`. Applicable to 55 of 73 methods.*
+* [`PermissionDeniedError`](./src/models/errors/permission-denied-error.ts): The API key cannot do this, or the plan limit for this resource is reached. Status code `403`. Applicable to 50 of 73 methods.*
+* [`InternalServerError`](./src/models/errors/internal-server-error.ts): Something went wrong on our side. Retry with backoff. Status code `500`. Applicable to 23 of 73 methods.*
+* [`ConflictError`](./src/models/errors/conflict-error.ts): The request conflicts with the current state of a resource. Status code `409`. Applicable to 2 of 73 methods.*
 * [`ResponseValidationError`](./src/models/errors/response-validation-error.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>

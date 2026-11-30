@@ -1,12 +1,12 @@
-# Guideline
+# SubmitContentGuideline
 
 ## Example Usage
 
 ```typescript
-import { Guideline } from "@moderation-api/sdk/models/operations";
+import { SubmitContentGuideline } from "@moderation-api/sdk/models/operations";
 
-let value: Guideline = {
-  flag: true,
+let value: SubmitContentGuideline = {
+  flag: false,
   id: "guideline",
   instructions: "<value>",
   guidelineKey: "<value>",

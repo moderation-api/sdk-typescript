@@ -12,6 +12,7 @@ import { Content } from "./content.js";
 import { Feedback } from "./feedback.js";
 import { Projects } from "./projects.js";
 import { Queue } from "./queue.js";
+import { Rules } from "./rules.js";
 import { WebhookSecret } from "./webhook-secret.js";
 import { Webhooks } from "./webhooks.js";
 import { Wordlist } from "./wordlist.js";
@@ -75,5 +76,10 @@ export class ModerationApi extends ClientSDK {
   private _channels?: Channels;
   get channels(): Channels {
     return (this._channels ??= new Channels(this._options));
+  }
+
+  private _rules?: Rules;
+  get rules(): Rules {
+    return (this._rules ??= new Rules(this._options));
   }
 }

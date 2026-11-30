@@ -1,4 +1,4 @@
-# PolicyRequest
+# SubmitContentPolicyRequest
 
 
 ## Supported Types
@@ -354,11 +354,11 @@ const value: operations.URLRisk = {
 };
 ```
 
-### `operations.Guideline`
+### `operations.SubmitContentGuideline`
 
 ```typescript
-const value: operations.Guideline = {
-  flag: true,
+const value: operations.SubmitContentGuideline = {
+  flag: false,
   id: "guideline",
   instructions: "<value>",
   guidelineKey: "<value>",

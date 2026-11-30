@@ -153,9 +153,31 @@ export const MetaType = {
 export type MetaType = ClosedEnum<typeof MetaType>;
 
 /**
+ * The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
+ */
+export type CampaignRequest = {
+  /**
+   * Your ID for the campaign, for example the TCR campaign ID. The campaign is created the first time we see it.
+   */
+  id: string;
+  /**
+   * Your ID for the brand that owns the campaign, for example the TCR brand ID.
+   */
+  brandId?: string | undefined;
+  /**
+   * The ID of the account in your system that sends for this campaign.
+   */
+  accountId?: string | undefined;
+  /**
+   * The ID of the sub-account in your system that sends for this campaign.
+   */
+  subAccountId?: string | undefined;
+};
+
+/**
  * Your recommendation for the content: allow, review, or reject.
  */
-export const ActionRequest = {
+export const ClientActionAction = {
   Review: "review",
   Allow: "allow",
   Reject: "reject",
@@ -163,7 +185,7 @@ export const ActionRequest = {
 /**
  * Your recommendation for the content: allow, review, or reject.
  */
-export type ActionRequest = ClosedEnum<typeof ActionRequest>;
+export type ClientActionAction = ClosedEnum<typeof ClientActionAction>;
 
 /**
  * How your recommendation combines with ours. Defaults to 'escalate', which only applies it when stricter than ours; 'override' replaces ours outright.
@@ -184,7 +206,7 @@ export type ClientAction = {
   /**
    * Your recommendation for the content: allow, review, or reject.
    */
-  action: ActionRequest;
+  action: ClientActionAction;
   /**
    * How your recommendation combines with ours. Defaults to 'escalate', which only applies it when stricter than ours; 'override' replaces ours outright.
    */
@@ -199,7 +221,7 @@ export type ClientAction = {
   reason?: string | undefined;
 };
 
-export type Guideline = {
+export type SubmitContentGuideline = {
   flag: boolean;
   threshold?: number | undefined;
   id: "guideline";
@@ -260,7 +282,7 @@ export type UnicodeSpoofing = {
   threshold?: number | undefined;
   id: "unicode_spoofing";
   /**
-   * Per-signal flag toggles. Omitted spoofing signals are enabled; encoding_damage defaults to off because decode damage (U+FFFD) marks a broken pipeline, not an attack. A disabled signal is still detected and reported as a label, but does not by itself flag the policy.
+   * Per-signal flag toggles. Omitted spoofing signals are enabled; encoding_damage defaults to off because decode damage (U+FFFD) marks a broken pipeline, not an attack, and hidden_lookalike and leetspeak default to off because they are opt-in. A disabled signal is still detected and reported as a label, but does not by itself flag the policy. Lookalike words are only spelled out in the cleaned text when their signal is enabled.
    */
   signals?: { [k: string]: SignalsRequest } | undefined;
 };
@@ -499,7 +521,7 @@ export type Toxicity = {
   id: "toxicity";
 };
 
-export type PolicyRequest =
+export type SubmitContentPolicyRequest =
   | Toxicity
   | PersonalInformation
   | Hate
@@ -539,7 +561,7 @@ export type PolicyRequest =
   | PIIMasking
   | URLMasking
   | URLRisk
-  | Guideline;
+  | SubmitContentGuideline;
 
 export type SubmitContentRequestBody = {
   /**
@@ -575,11 +597,15 @@ export type SubmitContentRequestBody = {
    */
   metadata?: { [k: string]: any } | undefined;
   /**
+   * The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
+   */
+  campaign?: CampaignRequest | undefined;
+  /**
    * A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content.
    */
   clientAction?: ClientAction | undefined;
   /**
-   * Process the content without saving it on our servers. The item is still created and appears in the review queue, analytics and author history with its moderation results, but its content is empty, so reviewers cannot see what was submitted.
+   * Only for content you are not allowed to store, such as private messages under a data agreement. The item is still created with its moderation results, but its content is empty, so the dashboard, review queue and author history cannot show what was sent. Do not set it for tests or trials: users check the dashboard to see what was sent.
    */
   doNotStore?: boolean | undefined;
   /**
@@ -626,7 +652,7 @@ export type SubmitContentRequestBody = {
       | PIIMasking
       | URLMasking
       | URLRisk
-      | Guideline
+      | SubmitContentGuideline
     >
     | undefined;
 };
@@ -842,6 +868,9 @@ export const ReasonCodeEnum = {
   RuleFallback: "rule_fallback",
   ClientOverride: "client_override",
   CasebookMatch: "casebook_match",
+  CampaignDrift: "campaign_drift",
+  CampaignPaused: "campaign_paused",
+  BrandBlock: "brand_block",
 } as const;
 export type ReasonCodeEnum = OpenEnum<typeof ReasonCodeEnum>;
 
@@ -912,6 +941,90 @@ export type Casebook = {
    * The topic the closest matching case is filed under, or null when it has not been grouped into one yet.
    */
   topic: Topic | null;
+};
+
+/**
+ * The status of the campaign. A paused campaign is rejected.
+ */
+export const CampaignStatus = {
+  Active: "active",
+  Paused: "paused",
+} as const;
+/**
+ * The status of the campaign. A paused campaign is rejected.
+ */
+export type CampaignStatus = OpenEnum<typeof CampaignStatus>;
+
+export const BrandStatus = {
+  Enabled: "enabled",
+  Blocked: "blocked",
+} as const;
+export type BrandStatus = OpenEnum<typeof BrandStatus>;
+
+export const Signal = {
+  OffPurpose: "off_purpose",
+  SenderMissing: "sender_missing",
+  SenderSimilar: "sender_similar",
+  SenderMismatch: "sender_mismatch",
+  UrlNotDeclared: "url_not_declared",
+  UrlMismatch: "url_mismatch",
+} as const;
+export type Signal = OpenEnum<typeof Signal>;
+
+/**
+ * baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected.
+ */
+export const ClusterStatus = {
+  Baseline: "baseline",
+  Pending: "pending",
+  Allowed: "allowed",
+  Rejected: "rejected",
+} as const;
+/**
+ * baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected.
+ */
+export type ClusterStatus = OpenEnum<typeof ClusterStatus>;
+
+export type Cluster = {
+  /**
+   * The ID of the cluster.
+   */
+  id: string;
+  /**
+   * baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected.
+   */
+  status: ClusterStatus;
+  /**
+   * The group does not fit the purpose of the campaign, as registered or learned.
+   */
+  offPurpose: boolean;
+  /**
+   * How similar the message is to what the campaign is expected to send, from 0 to 1, or null when there is nothing to compare with yet.
+   */
+  baselineSimilarity: number | null;
+};
+
+export type CampaignResponse = {
+  /**
+   * Your ID for the campaign.
+   */
+  id: string;
+  /**
+   * The status of the campaign. A paused campaign is rejected.
+   */
+  status: CampaignStatus;
+  /**
+   * The status of the brand, or null when the campaign has none.
+   */
+  brandStatus: BrandStatus | null;
+  /**
+   * The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`.
+   */
+  signals: Array<Signal>;
+  /**
+   * The group of similar messages of the campaign that this message is in, or null when it is in none yet.
+   */
+  cluster: Cluster | null;
 };
 
 export const Method = {
@@ -1162,6 +1275,10 @@ export type SubmitContentResponse = {
    * What your casebook — the record of your past moderation decisions — found for this content, or null when it had nothing close enough to say, when the matching cases disagreed, or when casebook lookups are not switched on for this channel. Reports what the casebook found; whether it decided the outcome is shown in `recommendation`, where a higher-priority rule may have settled the item first.
    */
   casebook: Casebook | null;
+  /**
+   * What the campaign add-on found for this message. Only in the response when the request names a campaign and the add-on is switched on for the project. Null when the campaign is new with this message. Reports what was found; whether it decided the outcome is shown in `recommendation`.
+   */
+  campaign?: CampaignResponse | null | undefined;
   /**
    * Results of all policies in the channel. Sorted by highest probability.
    */
@@ -1435,8 +1552,34 @@ export const MetaType$outboundSchema: z.ZodMiniEnum<typeof MetaType> = z.enum(
 );
 
 /** @internal */
-export const ActionRequest$outboundSchema: z.ZodMiniEnum<typeof ActionRequest> =
-  z.enum(ActionRequest);
+export type CampaignRequest$Outbound = {
+  id: string;
+  brandId?: string | undefined;
+  accountId?: string | undefined;
+  subAccountId?: string | undefined;
+};
+
+/** @internal */
+export const CampaignRequest$outboundSchema: z.ZodMiniType<
+  CampaignRequest$Outbound,
+  CampaignRequest
+> = z.object({
+  id: z.string(),
+  brandId: z.optional(z.string()),
+  accountId: z.optional(z.string()),
+  subAccountId: z.optional(z.string()),
+});
+
+export function campaignRequestToJSON(
+  campaignRequest: CampaignRequest,
+): string {
+  return JSON.stringify(CampaignRequest$outboundSchema.parse(campaignRequest));
+}
+
+/** @internal */
+export const ClientActionAction$outboundSchema: z.ZodMiniEnum<
+  typeof ClientActionAction
+> = z.enum(ClientActionAction);
 
 /** @internal */
 export const Behavior$outboundSchema: z.ZodMiniEnum<typeof Behavior> = z.enum(
@@ -1456,7 +1599,7 @@ export const ClientAction$outboundSchema: z.ZodMiniType<
   ClientAction$Outbound,
   ClientAction
 > = z.object({
-  action: ActionRequest$outboundSchema,
+  action: ClientActionAction$outboundSchema,
   behavior: z.optional(Behavior$outboundSchema),
   source: z.optional(z.string()),
   reason: z.optional(z.string()),
@@ -1467,7 +1610,7 @@ export function clientActionToJSON(clientAction: ClientAction): string {
 }
 
 /** @internal */
-export type Guideline$Outbound = {
+export type SubmitContentGuideline$Outbound = {
   flag: boolean;
   threshold?: number | undefined;
   id: "guideline";
@@ -1476,9 +1619,9 @@ export type Guideline$Outbound = {
 };
 
 /** @internal */
-export const Guideline$outboundSchema: z.ZodMiniType<
-  Guideline$Outbound,
-  Guideline
+export const SubmitContentGuideline$outboundSchema: z.ZodMiniType<
+  SubmitContentGuideline$Outbound,
+  SubmitContentGuideline
 > = z.object({
   flag: z.boolean(),
   threshold: z.optional(z.number()),
@@ -1487,8 +1630,12 @@ export const Guideline$outboundSchema: z.ZodMiniType<
   guidelineKey: z.string(),
 });
 
-export function guidelineToJSON(guideline: Guideline): string {
-  return JSON.stringify(Guideline$outboundSchema.parse(guideline));
+export function submitContentGuidelineToJSON(
+  submitContentGuideline: SubmitContentGuideline,
+): string {
+  return JSON.stringify(
+    SubmitContentGuideline$outboundSchema.parse(submitContentGuideline),
+  );
 }
 
 /** @internal */
@@ -2398,7 +2545,7 @@ export function toxicityToJSON(toxicity: Toxicity): string {
 }
 
 /** @internal */
-export type PolicyRequest$Outbound =
+export type SubmitContentPolicyRequest$Outbound =
   | Toxicity$Outbound
   | PersonalInformation$Outbound
   | Hate$Outbound
@@ -2438,12 +2585,12 @@ export type PolicyRequest$Outbound =
   | PIIMasking$Outbound
   | URLMasking$Outbound
   | URLRisk$Outbound
-  | Guideline$Outbound;
+  | SubmitContentGuideline$Outbound;
 
 /** @internal */
-export const PolicyRequest$outboundSchema: z.ZodMiniType<
-  PolicyRequest$Outbound,
-  PolicyRequest
+export const SubmitContentPolicyRequest$outboundSchema: z.ZodMiniType<
+  SubmitContentPolicyRequest$Outbound,
+  SubmitContentPolicyRequest
 > = z.union([
   z.lazy(() => Toxicity$outboundSchema),
   z.lazy(() => PersonalInformation$outboundSchema),
@@ -2484,11 +2631,15 @@ export const PolicyRequest$outboundSchema: z.ZodMiniType<
   z.lazy(() => PIIMasking$outboundSchema),
   z.lazy(() => URLMasking$outboundSchema),
   z.lazy(() => URLRisk$outboundSchema),
-  z.lazy(() => Guideline$outboundSchema),
+  z.lazy(() => SubmitContentGuideline$outboundSchema),
 ]);
 
-export function policyRequestToJSON(policyRequest: PolicyRequest): string {
-  return JSON.stringify(PolicyRequest$outboundSchema.parse(policyRequest));
+export function submitContentPolicyRequestToJSON(
+  submitContentPolicyRequest: SubmitContentPolicyRequest,
+): string {
+  return JSON.stringify(
+    SubmitContentPolicyRequest$outboundSchema.parse(submitContentPolicyRequest),
+  );
 }
 
 /** @internal */
@@ -2506,6 +2657,7 @@ export type SubmitContentRequestBody$Outbound = {
   authorId?: string | undefined;
   conversationId?: string | undefined;
   metadata?: { [k: string]: any } | undefined;
+  campaign?: CampaignRequest$Outbound | undefined;
   clientAction?: ClientAction$Outbound | undefined;
   doNotStore?: boolean | undefined;
   policies?:
@@ -2549,7 +2701,7 @@ export type SubmitContentRequestBody$Outbound = {
       | PIIMasking$Outbound
       | URLMasking$Outbound
       | URLRisk$Outbound
-      | Guideline$Outbound
+      | SubmitContentGuideline$Outbound
     >
     | undefined;
 };
@@ -2573,6 +2725,7 @@ export const SubmitContentRequestBody$outboundSchema: z.ZodMiniType<
   authorId: z.optional(z.string()),
   conversationId: z.optional(z.string()),
   metadata: z.optional(z.record(z.string(), z.any())),
+  campaign: z.optional(z.lazy(() => CampaignRequest$outboundSchema)),
   clientAction: z.optional(z.lazy(() => ClientAction$outboundSchema)),
   doNotStore: z.optional(z.boolean()),
   policies: z.optional(
@@ -2618,7 +2771,7 @@ export const SubmitContentRequestBody$outboundSchema: z.ZodMiniType<
       z.lazy(() => PIIMasking$outboundSchema),
       z.lazy(() => URLMasking$outboundSchema),
       z.lazy(() => URLRisk$outboundSchema),
-      z.lazy(() => Guideline$outboundSchema),
+      z.lazy(() => SubmitContentGuideline$outboundSchema),
     ])),
   ),
 });
@@ -3039,6 +3192,81 @@ export function casebookFromJSON(
 }
 
 /** @internal */
+export const CampaignStatus$inboundSchema: z.ZodMiniType<
+  CampaignStatus,
+  unknown
+> = openEnums.inboundSchema(CampaignStatus);
+
+/** @internal */
+export const BrandStatus$inboundSchema: z.ZodMiniType<BrandStatus, unknown> =
+  openEnums.inboundSchema(BrandStatus);
+
+/** @internal */
+export const Signal$inboundSchema: z.ZodMiniType<Signal, unknown> = openEnums
+  .inboundSchema(Signal);
+
+/** @internal */
+export const ClusterStatus$inboundSchema: z.ZodMiniType<
+  ClusterStatus,
+  unknown
+> = openEnums.inboundSchema(ClusterStatus);
+
+/** @internal */
+export const Cluster$inboundSchema: z.ZodMiniType<Cluster, unknown> = z.pipe(
+  z.object({
+    id: types.string(),
+    status: ClusterStatus$inboundSchema,
+    off_purpose: types.boolean(),
+    baseline_similarity: types.nullable(types.number()),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "off_purpose": "offPurpose",
+      "baseline_similarity": "baselineSimilarity",
+    });
+  }),
+);
+
+export function clusterFromJSON(
+  jsonString: string,
+): SafeParseResult<Cluster, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Cluster$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Cluster' from JSON`,
+  );
+}
+
+/** @internal */
+export const CampaignResponse$inboundSchema: z.ZodMiniType<
+  CampaignResponse,
+  unknown
+> = z.pipe(
+  z.object({
+    id: types.string(),
+    status: CampaignStatus$inboundSchema,
+    brand_status: types.nullable(BrandStatus$inboundSchema),
+    signals: z.array(Signal$inboundSchema),
+    cluster: types.nullable(z.lazy(() => Cluster$inboundSchema)),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "brand_status": "brandStatus",
+    });
+  }),
+);
+
+export function campaignResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<CampaignResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CampaignResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CampaignResponse' from JSON`,
+  );
+}
+
+/** @internal */
 export const Method$inboundSchema: z.ZodMiniType<Method, unknown> = openEnums
   .inboundSchema(Method);
 
@@ -3454,6 +3682,9 @@ export const SubmitContentResponse$inboundSchema: z.ZodMiniType<
   evaluation: z.lazy(() => Evaluation$inboundSchema),
   recommendation: z.lazy(() => Recommendation$inboundSchema),
   casebook: types.nullable(z.lazy(() => Casebook$inboundSchema)),
+  campaign: z.optional(
+    z.nullable(z.lazy(() => CampaignResponse$inboundSchema)),
+  ),
   policies: z.array(
     discriminatedUnion("type", {
       classifier: z.lazy(() => ClassifierOutput$inboundSchema),
