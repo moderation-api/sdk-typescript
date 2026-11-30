@@ -195,6 +195,177 @@ export type QueueItemAllowedEvent = {
   };
 };
 
+export type CampaignPausedEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "campaign.paused";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookCampaign;
+  };
+};
+
+export type CampaignResumedEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "campaign.resumed";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookCampaign;
+  };
+};
+
+export type BrandBlockedEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "brand.blocked";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookBrand;
+  };
+};
+
+export type BrandEnabledEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "brand.enabled";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookBrand;
+  };
+};
+
+export type CampaignClusterNewEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "campaign_cluster.new";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookCampaignClusterEvent;
+  };
+};
+
+export type CampaignClusterAllowedEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "campaign_cluster.allowed";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookCampaignClusterEvent;
+  };
+};
+
+export type CampaignClusterRejectedEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "campaign_cluster.rejected";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookCampaignClusterEvent;
+  };
+};
+
+export type CampaignNewBrandNameEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "campaign.new_brand_name";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookCampaignBrandNameEvent;
+  };
+};
+
+export type CampaignNewWebsiteEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "campaign.new_website";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookCampaignWebsiteEvent;
+  };
+};
+
 export type WebhookActionPerformedAuthor = {
   /**
    * Moderation action ID
@@ -388,6 +559,154 @@ export type WebhookActionPerformed = {
   author?: WebhookAuthor;
 };
 
+export type WebhookCampaign = {
+  /**
+   * Your ID for the campaign.
+   */
+  id: string;
+  /**
+   * Your ID for the brand that owns the campaign.
+   */
+  brandId: string | null;
+  /**
+   * The ID of the account.
+   */
+  accountId: string | null;
+  /**
+   * The ID of the sub-account.
+   */
+  subAccountId: string | null;
+  /**
+   * The name of the campaign.
+   */
+  name: string | null;
+  /**
+   * The registered use case.
+   */
+  useCase: string | null;
+  /**
+   * What the campaign is for, as registered.
+   */
+  description: string | null;
+  /**
+   * The brand names in the registration.
+   */
+  registeredBrandNames: Array<string>;
+  /**
+   * The websites in the registration.
+   */
+  websites: Array<string>;
+  /**
+   * The sample messages in the registration.
+   */
+  sampleMessages: Array<string>;
+  /**
+   * What the registration declared about the content. `null` means not known.
+   */
+  declared: {
+    /**
+     * The campaign sends links.
+     */
+    links: boolean | null;
+    /**
+     * The campaign sends phone numbers.
+     */
+    phoneNumbers: boolean | null;
+    /**
+     * The campaign sends loan offers.
+     */
+    lending: boolean | null;
+    /**
+     * The campaign sends age-gated content.
+     */
+    ageGated: boolean | null;
+  };
+  /**
+   * Whether the campaign is paused.
+   */
+  status: "active" | "paused" | (string & {});
+  /**
+   * When the campaign was created.
+   */
+  createdAt: string;
+  /**
+   * When the campaign was last changed.
+   */
+  updatedAt: string;
+};
+
+export type WebhookBrand = {
+  /**
+   * Your ID for the brand.
+   */
+  id: string;
+  /**
+   * The name of the brand.
+   */
+  name: string | null;
+  /**
+   * Whether the brand is blocked.
+   */
+  status: "enabled" | "blocked" | (string & {});
+  /**
+   * When the brand was created.
+   */
+  createdAt: string;
+  /**
+   * When the brand was last changed.
+   */
+  updatedAt: string;
+};
+
+export type WebhookCampaignClusterEvent = {
+  cluster: {
+    /**
+     * The ID of the cluster.
+     */
+    id: string;
+    /**
+     * `pending`: no person decided yet. `baseline`: what the campaign is expected to send.
+     */
+    status: "pending" | "allowed" | "rejected" | "baseline" | (string & {});
+    /**
+     * What the check found when it compared the messages with the purpose of the campaign. `null`: not checked yet.
+     */
+    purpose: {
+      verdict: "on_purpose" | "off_purpose" | (string & {});
+      reason: string | null;
+    } | null;
+    /**
+     * Up to 3 example messages of the cluster.
+     */
+    examples: Array<string>;
+    /**
+     * When the cluster was created.
+     */
+    created_at: string;
+  };
+  campaign: WebhookCampaign;
+};
+
+export type WebhookCampaignBrandNameEvent = {
+  /**
+   * The brand name in the message.
+   */
+  brand_name: string;
+  /**
+   * `similar`: the name is like a registered or learned name, but not a variation of it. `new`: the name has no link to a known name.
+   */
+  match: "similar" | "new" | (string & {});
+  campaign: WebhookCampaign;
+};
+
+export type WebhookCampaignWebsiteEvent = {
+  /**
+   * The website that a link in the message goes to.
+   */
+  website: string;
+  campaign: WebhookCampaign;
+};
+
 export type WebhookQueueItem = {
   /**
    * Content ID from your system
@@ -577,7 +896,7 @@ export type WebhookQueueItem = {
 };
 
 /** Every webhook event type this SDK version knows. */
-export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.suspended" | "author.updated" | "author.trust_level_changed" | "author.action" | "queue_item.resolved" | "queue_item.action" | "queue_item.rejected" | "queue_item.allowed";
+export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.suspended" | "author.updated" | "author.trust_level_changed" | "author.action" | "queue_item.resolved" | "queue_item.action" | "queue_item.rejected" | "queue_item.allowed" | "campaign.paused" | "campaign.resumed" | "brand.blocked" | "brand.enabled" | "campaign_cluster.new" | "campaign_cluster.allowed" | "campaign_cluster.rejected" | "campaign.new_brand_name" | "campaign.new_website";
 
 /**
  * A webhook event as delivered. Switch on `type` to narrow `data.object`.
@@ -586,7 +905,7 @@ export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.s
  * reach the `default` branch of the switch. Read them as
  * `UnknownWebhookEvent`.
  */
-export type WebhookEvent = AuthorBlockedEvent | AuthorUnblockedEvent | AuthorSuspendedEvent | AuthorUpdatedEvent | AuthorTrustLevelChangedEvent | AuthorActionEvent | QueueItemCompletedEvent | QueueItemActionEvent | QueueItemRejectedEvent | QueueItemAllowedEvent;
+export type WebhookEvent = AuthorBlockedEvent | AuthorUnblockedEvent | AuthorSuspendedEvent | AuthorUpdatedEvent | AuthorTrustLevelChangedEvent | AuthorActionEvent | QueueItemCompletedEvent | QueueItemActionEvent | QueueItemRejectedEvent | QueueItemAllowedEvent | CampaignPausedEvent | CampaignResumedEvent | BrandBlockedEvent | BrandEnabledEvent | CampaignClusterNewEvent | CampaignClusterAllowedEvent | CampaignClusterRejectedEvent | CampaignNewBrandNameEvent | CampaignNewWebsiteEvent;
 
 /** An event of a type this SDK version does not know. */
 export type UnknownWebhookEvent = {
@@ -616,4 +935,13 @@ export const WEBHOOK_EVENT_TYPES: readonly WebhookEventType[] = [
   "queue_item.action",
   "queue_item.rejected",
   "queue_item.allowed",
+  "campaign.paused",
+  "campaign.resumed",
+  "brand.blocked",
+  "brand.enabled",
+  "campaign_cluster.new",
+  "campaign_cluster.allowed",
+  "campaign_cluster.rejected",
+  "campaign.new_brand_name",
+  "campaign.new_website",
 ];
