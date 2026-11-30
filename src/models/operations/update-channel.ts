@@ -51,6 +51,31 @@ export const TranscriptionQuality = {
  */
 export type TranscriptionQuality = ClosedEnum<typeof TranscriptionQuality>;
 
+/**
+ * `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+ */
+export const RuleEvaluationMode = {
+  MostRestrictive: "MOST_RESTRICTIVE",
+  FirstMatch: "FIRST_MATCH",
+} as const;
+/**
+ * `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+ */
+export type RuleEvaluationMode = ClosedEnum<typeof RuleEvaluationMode>;
+
+/**
+ * The action when no rule matches.
+ */
+export const RuleDefaultAction = {
+  Review: "review",
+  Allow: "allow",
+  Reject: "reject",
+} as const;
+/**
+ * The action when no rule matches.
+ */
+export type RuleDefaultAction = ClosedEnum<typeof RuleDefaultAction>;
+
 export type UpdateChannelRequestBody = {
   /**
    * The channel's name.
@@ -116,6 +141,34 @@ export type UpdateChannelRequestBody = {
    * Whether frames are spread evenly across the whole video.
    */
   spreadFrames?: boolean | undefined;
+  /**
+   * `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+   */
+  ruleEvaluationMode?: RuleEvaluationMode | undefined;
+  /**
+   * The action when no rule matches.
+   */
+  ruleDefaultAction?: RuleDefaultAction | undefined;
+  /**
+   * Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`.
+   */
+  severityTriageEnabled?: boolean | undefined;
+  /**
+   * The severity score (0 to 100) at which content goes to review.
+   */
+  severityThresholdReview?: number | undefined;
+  /**
+   * The severity score (0 to 100) at which content is rejected.
+   */
+  severityThresholdBlock?: number | undefined;
+  /**
+   * Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook.
+   */
+  casebookRuleEnabled?: boolean | undefined;
+  /**
+   * Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage.
+   */
+  casebookRulePosition?: number | null | undefined;
 };
 
 export type UpdateChannelRequest = {
@@ -141,6 +194,16 @@ export const TranscriptionQuality$outboundSchema: z.ZodMiniEnum<
 > = z.enum(TranscriptionQuality);
 
 /** @internal */
+export const RuleEvaluationMode$outboundSchema: z.ZodMiniEnum<
+  typeof RuleEvaluationMode
+> = z.enum(RuleEvaluationMode);
+
+/** @internal */
+export const RuleDefaultAction$outboundSchema: z.ZodMiniEnum<
+  typeof RuleDefaultAction
+> = z.enum(RuleDefaultAction);
+
+/** @internal */
 export type UpdateChannelRequestBody$Outbound = {
   name?: string | undefined;
   key?: string | undefined;
@@ -158,6 +221,13 @@ export type UpdateChannelRequestBody$Outbound = {
   frameCaptureInterval?: number | undefined;
   maxFramesPerVideo?: number | undefined;
   spreadFrames?: boolean | undefined;
+  ruleEvaluationMode?: string | undefined;
+  ruleDefaultAction?: string | undefined;
+  severityTriageEnabled?: boolean | undefined;
+  severityThresholdReview?: number | undefined;
+  severityThresholdBlock?: number | undefined;
+  casebookRuleEnabled?: boolean | undefined;
+  casebookRulePosition?: number | null | undefined;
 };
 
 /** @internal */
@@ -181,6 +251,13 @@ export const UpdateChannelRequestBody$outboundSchema: z.ZodMiniType<
   frameCaptureInterval: z.optional(z.number()),
   maxFramesPerVideo: z.optional(z.int()),
   spreadFrames: z.optional(z.boolean()),
+  ruleEvaluationMode: z.optional(RuleEvaluationMode$outboundSchema),
+  ruleDefaultAction: z.optional(RuleDefaultAction$outboundSchema),
+  severityTriageEnabled: z.optional(z.boolean()),
+  severityThresholdReview: z.optional(z.int()),
+  severityThresholdBlock: z.optional(z.int()),
+  casebookRuleEnabled: z.optional(z.boolean()),
+  casebookRulePosition: z.optional(z.nullable(z.int())),
 });
 
 export function updateChannelRequestBodyToJSON(

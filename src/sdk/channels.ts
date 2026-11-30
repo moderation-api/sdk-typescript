@@ -13,8 +13,26 @@ import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
+import { Guidelines } from "./guidelines.js";
+import { Policies } from "./policies.js";
+import { Wordlists } from "./wordlists.js";
 
 export class Channels extends ClientSDK {
+  private _policies?: Policies;
+  get policies(): Policies {
+    return (this._policies ??= new Policies(this._options));
+  }
+
+  private _guidelines?: Guidelines;
+  get guidelines(): Guidelines {
+    return (this._guidelines ??= new Guidelines(this._options));
+  }
+
+  private _wordlists?: Wordlists;
+  get wordlists(): Wordlists {
+    return (this._wordlists ??= new Wordlists(this._options));
+  }
+
   /**
    * List channels
    *

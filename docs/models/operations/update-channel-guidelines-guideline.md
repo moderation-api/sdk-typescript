@@ -1,0 +1,22 @@
+# UpdateChannelGuidelinesGuideline
+
+## Example Usage
+
+```typescript
+import { UpdateChannelGuidelinesGuideline } from "@moderation-api/sdk/models/operations";
+
+let value: UpdateChannelGuidelinesGuideline = {
+  key: "<key>",
+  enabled: true,
+};
+```
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `key`                                                                      | *string*                                                                   | :heavy_check_mark:                                                         | The guideline key. A new key adds a guideline; an existing key changes it. |
+| `enabled`                                                                  | *boolean*                                                                  | :heavy_check_mark:                                                         | True adds or keeps the guideline. False deletes it, with its instructions. |
+| `instructions`                                                             | *string*                                                                   | :heavy_minus_sign:                                                         | What the guideline flags. Needed for a new guideline.                      |
+| `flag`                                                                     | *boolean*                                                                  | :heavy_minus_sign:                                                         | Whether the policy flags content. When false, the policy only scores it.   |
+| `threshold`                                                                | *number*                                                                   | :heavy_minus_sign:                                                         | The score (0 to 1) at which it flags. Null goes back to the model default. |

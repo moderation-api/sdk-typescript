@@ -1,13 +1,13 @@
-# Rule
+# GetAnalyticsAutomationRule
 
 ## Example Usage
 
 ```typescript
-import { Rule } from "@moderation-api/sdk/models/operations";
+import { GetAnalyticsAutomationRule } from "@moderation-api/sdk/models/operations";
 
-let value: Rule = {
+let value: GetAnalyticsAutomationRule = {
   name: "<value>",
-  count: 379695,
+  count: 509155,
 };
 ```
 

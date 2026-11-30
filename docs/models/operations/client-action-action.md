@@ -1,13 +1,13 @@
-# ActionRequest
+# ClientActionAction
 
 Your recommendation for the content: allow, review, or reject.
 
 ## Example Usage
 
 ```typescript
-import { ActionRequest } from "@moderation-api/sdk/models/operations";
+import { ClientActionAction } from "@moderation-api/sdk/models/operations";
 
-let value: ActionRequest = "review";
+let value: ClientActionAction = "review";
 ```
 
 ## Values

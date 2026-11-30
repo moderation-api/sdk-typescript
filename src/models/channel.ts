@@ -54,6 +54,31 @@ export const TranscriptionQuality = {
  */
 export type TranscriptionQuality = OpenEnum<typeof TranscriptionQuality>;
 
+/**
+ * `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+ */
+export const RuleEvaluationMode = {
+  MostRestrictive: "MOST_RESTRICTIVE",
+  FirstMatch: "FIRST_MATCH",
+} as const;
+/**
+ * `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+ */
+export type RuleEvaluationMode = OpenEnum<typeof RuleEvaluationMode>;
+
+/**
+ * The action when no rule matches.
+ */
+export const RuleDefaultAction = {
+  Review: "review",
+  Allow: "allow",
+  Reject: "reject",
+} as const;
+/**
+ * The action when no rule matches.
+ */
+export type RuleDefaultAction = OpenEnum<typeof RuleDefaultAction>;
+
 export type Channel = {
   /**
    * The ID of the channel.
@@ -129,6 +154,34 @@ export type Channel = {
    */
   spreadFrames: boolean;
   /**
+   * `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+   */
+  ruleEvaluationMode: RuleEvaluationMode;
+  /**
+   * The action when no rule matches.
+   */
+  ruleDefaultAction: RuleDefaultAction;
+  /**
+   * Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`.
+   */
+  severityTriageEnabled: boolean;
+  /**
+   * The severity score (0 to 100) at which content goes to review.
+   */
+  severityThresholdReview: number;
+  /**
+   * The severity score (0 to 100) at which content is rejected.
+   */
+  severityThresholdBlock: number;
+  /**
+   * Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook.
+   */
+  casebookRuleEnabled: boolean;
+  /**
+   * Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage.
+   */
+  casebookRulePosition: number | null;
+  /**
    * When the channel was created.
    */
   createdAt: string;
@@ -153,6 +206,18 @@ export const TranscriptionQuality$inboundSchema: z.ZodMiniType<
 > = openEnums.inboundSchema(TranscriptionQuality);
 
 /** @internal */
+export const RuleEvaluationMode$inboundSchema: z.ZodMiniType<
+  RuleEvaluationMode,
+  unknown
+> = openEnums.inboundSchema(RuleEvaluationMode);
+
+/** @internal */
+export const RuleDefaultAction$inboundSchema: z.ZodMiniType<
+  RuleDefaultAction,
+  unknown
+> = openEnums.inboundSchema(RuleDefaultAction);
+
+/** @internal */
 export const Channel$inboundSchema: z.ZodMiniType<Channel, unknown> = z.object({
   id: types.string(),
   projectId: types.string(),
@@ -173,6 +238,13 @@ export const Channel$inboundSchema: z.ZodMiniType<Channel, unknown> = z.object({
   frameCaptureInterval: types.number(),
   maxFramesPerVideo: types.number(),
   spreadFrames: types.boolean(),
+  ruleEvaluationMode: RuleEvaluationMode$inboundSchema,
+  ruleDefaultAction: RuleDefaultAction$inboundSchema,
+  severityTriageEnabled: types.boolean(),
+  severityThresholdReview: types.number(),
+  severityThresholdBlock: types.number(),
+  casebookRuleEnabled: types.boolean(),
+  casebookRulePosition: types.nullable(types.number()),
   createdAt: types.string(),
   updatedAt: types.string(),
 });

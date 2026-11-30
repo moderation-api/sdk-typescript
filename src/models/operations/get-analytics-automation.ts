@@ -54,7 +54,7 @@ export type GetAnalyticsAutomationRangeResponse = OpenEnum<
   typeof GetAnalyticsAutomationRangeResponse
 >;
 
-export type Rule = {
+export type GetAnalyticsAutomationRule = {
   /**
    * The rule name. "Other rules" holds all rules after the largest ones.
    */
@@ -121,7 +121,7 @@ export type GetAnalyticsAutomationResponse = {
   /**
    * The rules that settled flagged requests without review, largest first. The 5 largest have their own entry. The casebook is one of the rules.
    */
-  rules: Array<Rule>;
+  rules: Array<GetAnalyticsAutomationRule>;
 };
 
 /** @internal */
@@ -167,18 +167,21 @@ export const GetAnalyticsAutomationRangeResponse$inboundSchema: z.ZodMiniType<
 > = openEnums.inboundSchema(GetAnalyticsAutomationRangeResponse);
 
 /** @internal */
-export const Rule$inboundSchema: z.ZodMiniType<Rule, unknown> = z.object({
+export const GetAnalyticsAutomationRule$inboundSchema: z.ZodMiniType<
+  GetAnalyticsAutomationRule,
+  unknown
+> = z.object({
   name: types.string(),
   count: types.number(),
 });
 
-export function ruleFromJSON(
+export function getAnalyticsAutomationRuleFromJSON(
   jsonString: string,
-): SafeParseResult<Rule, SDKValidationError> {
+): SafeParseResult<GetAnalyticsAutomationRule, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Rule$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Rule' from JSON`,
+    (x) => GetAnalyticsAutomationRule$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetAnalyticsAutomationRule' from JSON`,
   );
 }
 
@@ -200,7 +203,7 @@ export const GetAnalyticsAutomationResponse$inboundSchema: z.ZodMiniType<
   reviewsResolvedWithoutDecision: types.number(),
   reviewsUnresolved: types.number(),
   casebookOverrulings: types.number(),
-  rules: z.array(z.lazy(() => Rule$inboundSchema)),
+  rules: z.array(z.lazy(() => GetAnalyticsAutomationRule$inboundSchema)),
 });
 
 export function getAnalyticsAutomationResponseFromJSON(
