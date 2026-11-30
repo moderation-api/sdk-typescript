@@ -10,7 +10,7 @@ let value: ListWebhooksData = {
   name: "<value>",
   url: "https://defenseless-density.org/",
   eventTypes: [
-    "QUEUE_ITEM_NEW",
+    "QUEUE_ITEM_COMPLETED",
   ],
   payloadVersion: "V2",
   createdAt: "1711190484000",
