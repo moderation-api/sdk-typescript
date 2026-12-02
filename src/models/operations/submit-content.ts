@@ -153,11 +153,11 @@ export const MetaType = {
 export type MetaType = ClosedEnum<typeof MetaType>;
 
 /**
- * The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
+ * The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message.
  */
 export type CampaignRequest = {
   /**
-   * Your ID for the campaign, for example the TCR campaign ID. The campaign is created the first time we see it.
+   * Your ID for the campaign, for example the TCR campaign ID. Create the campaign with `POST /campaigns` before its first message. An unknown ID creates a campaign with no registration.
    */
   id: string;
   /**
@@ -597,7 +597,7 @@ export type SubmitContentRequestBody = {
    */
   metadata?: { [k: string]: any } | undefined;
   /**
-   * The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
+   * The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message.
    */
   campaign?: CampaignRequest | undefined;
   /**
@@ -995,7 +995,7 @@ export type Cluster = {
    */
   status: ClusterStatus;
   /**
-   * The group does not fit the purpose of the campaign, as registered or learned.
+   * The group does not fit the registered description of the campaign. Always false when the campaign has no registered description.
    */
   offPurpose: boolean;
   /**
@@ -1018,7 +1018,7 @@ export type CampaignResponse = {
    */
   brandStatus: BrandStatus | null;
   /**
-   * The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`.
+   * The campaign signals of the message: off_purpose (the message is in a group that does not fit the registered description of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`.
    */
   signals: Array<Signal>;
   /**

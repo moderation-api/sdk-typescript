@@ -581,9 +581,9 @@ export type WebhookCampaign = {
    */
   name: string | null;
   /**
-   * The registered use case.
+   * The registered use cases, as TCR codes.
    */
-  useCase: string | null;
+  useCases: Array<string>;
   /**
    * What the campaign is for, as registered.
    */

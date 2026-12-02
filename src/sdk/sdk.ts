@@ -7,6 +7,8 @@ import { Account } from "./account.js";
 import { Actions } from "./actions.js";
 import { Analytics } from "./analytics.js";
 import { Authors } from "./authors.js";
+import { Brands } from "./brands.js";
+import { Campaigns } from "./campaigns.js";
 import { Channels } from "./channels.js";
 import { Content } from "./content.js";
 import { Feedback } from "./feedback.js";
@@ -81,5 +83,15 @@ export class ModerationApi extends ClientSDK {
   private _rules?: Rules;
   get rules(): Rules {
     return (this._rules ??= new Rules(this._options));
+  }
+
+  private _campaigns?: Campaigns;
+  get campaigns(): Campaigns {
+    return (this._campaigns ??= new Campaigns(this._options));
+  }
+
+  private _brands?: Brands;
+  get brands(): Brands {
+    return (this._brands ??= new Brands(this._options));
   }
 }
