@@ -407,6 +407,22 @@ Create the organization client only where you manage projects and channels, for 
 * [suspend](docs/sdks/authors/README.md#suspend) - Suspend author
 * [unblock](docs/sdks/authors/README.md#unblock) - Unblock author
 
+### [Brands](docs/sdks/brands/README.md)
+
+* [list](docs/sdks/brands/README.md#list) - List brands
+* [create](docs/sdks/brands/README.md#create) - Create a brand
+* [retrieve](docs/sdks/brands/README.md#retrieve) - Get a brand
+* [update](docs/sdks/brands/README.md#update) - Update a brand
+* [delete](docs/sdks/brands/README.md#delete) - Delete a brand
+
+### [Campaigns](docs/sdks/campaigns/README.md)
+
+* [list](docs/sdks/campaigns/README.md#list) - List campaigns
+* [create](docs/sdks/campaigns/README.md#create) - Create a campaign
+* [retrieve](docs/sdks/campaigns/README.md#retrieve) - Get a campaign
+* [update](docs/sdks/campaigns/README.md#update) - Update a campaign
+* [delete](docs/sdks/campaigns/README.md#delete) - Delete a campaign
+
 ### [Channels](docs/sdks/channels/README.md)
 
 * [list](docs/sdks/channels/README.md#list) - List channels
@@ -543,6 +559,16 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`authorsSuspend`](docs/sdks/authors/README.md#suspend) - Suspend author
 - [`authorsUnblock`](docs/sdks/authors/README.md#unblock) - Unblock author
 - [`authorsUpdate`](docs/sdks/authors/README.md#update) - Update author details
+- [`brandsCreate`](docs/sdks/brands/README.md#create) - Create a brand
+- [`brandsDelete`](docs/sdks/brands/README.md#delete) - Delete a brand
+- [`brandsList`](docs/sdks/brands/README.md#list) - List brands
+- [`brandsRetrieve`](docs/sdks/brands/README.md#retrieve) - Get a brand
+- [`brandsUpdate`](docs/sdks/brands/README.md#update) - Update a brand
+- [`campaignsCreate`](docs/sdks/campaigns/README.md#create) - Create a campaign
+- [`campaignsDelete`](docs/sdks/campaigns/README.md#delete) - Delete a campaign
+- [`campaignsList`](docs/sdks/campaigns/README.md#list) - List campaigns
+- [`campaignsRetrieve`](docs/sdks/campaigns/README.md#retrieve) - Get a campaign
+- [`campaignsUpdate`](docs/sdks/campaigns/README.md#update) - Update a campaign
 - [`channelsCreate`](docs/sdks/channels/README.md#create) - Create a channel
 - [`channelsDelete`](docs/sdks/channels/README.md#delete) - Delete a channel
 - [`channelsDuplicate`](docs/sdks/channels/README.md#duplicate) - Duplicate a channel
@@ -756,9 +782,8 @@ run();
 * [`ModerationAPIError`](./src/models/errors/moderation-api-error.ts): The base class for HTTP error responses.
   * [`AuthenticationError`](./src/models/errors/authentication-error.ts): The API key is missing, invalid or revoked. Status code `401`.
   * [`RateLimitError`](./src/models/errors/rate-limit-error.ts): Too many requests. Retry after the number of seconds in the `Retry-After` header. Status code `429`.
-  * [`NotFoundError`](./src/models/errors/not-found-error.ts): The resource does not exist or the key cannot see it. Status code `404`. *
 
-<details><summary>Less common errors (10)</summary>
+<details><summary>Less common errors (11)</summary>
 
 <br />
 
@@ -771,10 +796,11 @@ run();
 
 
 **Inherit from [`ModerationAPIError`](./src/models/errors/moderation-api-error.ts)**:
-* [`BadRequestError`](./src/models/errors/bad-request-error.ts): The request is malformed or a parameter is invalid. Status code `400`. Applicable to 55 of 73 methods.*
-* [`PermissionDeniedError`](./src/models/errors/permission-denied-error.ts): The API key cannot do this, or the plan limit for this resource is reached. Status code `403`. Applicable to 50 of 73 methods.*
-* [`InternalServerError`](./src/models/errors/internal-server-error.ts): Something went wrong on our side. Retry with backoff. Status code `500`. Applicable to 23 of 73 methods.*
-* [`ConflictError`](./src/models/errors/conflict-error.ts): The request conflicts with the current state of a resource. Status code `409`. Applicable to 2 of 73 methods.*
+* [`NotFoundError`](./src/models/errors/not-found-error.ts): The resource does not exist or the key cannot see it. Status code `404`. Applicable to 63 of 83 methods.*
+* [`PermissionDeniedError`](./src/models/errors/permission-denied-error.ts): The API key cannot do this, or the plan limit for this resource is reached. Status code `403`. Applicable to 60 of 83 methods.*
+* [`BadRequestError`](./src/models/errors/bad-request-error.ts): The request is malformed or a parameter is invalid. Status code `400`. Applicable to 59 of 83 methods.*
+* [`InternalServerError`](./src/models/errors/internal-server-error.ts): Something went wrong on our side. Retry with backoff. Status code `500`. Applicable to 23 of 83 methods.*
+* [`ConflictError`](./src/models/errors/conflict-error.ts): The request conflicts with the current state of a resource. Status code `409`. Applicable to 2 of 83 methods.*
 * [`ResponseValidationError`](./src/models/errors/response-validation-error.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>
