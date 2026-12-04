@@ -119,6 +119,25 @@ export type AuthorActionEvent = {
   };
 };
 
+export type QueueItemNewEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "queue_item.new";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookQueueItemEvent;
+  };
+};
+
 export type QueueItemCompletedEvent = {
   /**
    * Stable event ID. Use this to dedupe retries.
@@ -394,6 +413,10 @@ export type WebhookActionPerformedAuthor = {
     id: string;
   };
   /**
+   * The team member who performed the action. Null when no person acted: a rule, or an API call that named no moderator.
+   */
+  moderator: WebhookModerator | null;
+  /**
    * The author the action was performed on
    */
   author: WebhookAuthor;
@@ -520,6 +543,10 @@ export type WebhookQueueItemEvent = {
   queue?: {
     id: string;
   };
+  /**
+   * Only on `queue_item.resolved`: the team member who resolved the item. Null when an API call resolved it without a moderator.
+   */
+  moderator?: WebhookModerator | null;
 };
 
 export type WebhookActionPerformed = {
@@ -549,6 +576,10 @@ export type WebhookActionPerformed = {
   queue?: {
     id: string;
   };
+  /**
+   * The team member who performed the action. Null when no person acted: a rule, or an API call that named no moderator.
+   */
+  moderator: WebhookModerator | null;
   /**
    * The content item the action was performed on, if any
    */
@@ -705,6 +736,21 @@ export type WebhookCampaignWebsiteEvent = {
    */
   website: string;
   campaign: WebhookCampaign;
+};
+
+export type WebhookModerator = {
+  /**
+   * User ID of the team member
+   */
+  id: string;
+  /**
+   * Name of the team member
+   */
+  name: string | null;
+  /**
+   * Email of the team member
+   */
+  email: string | null;
 };
 
 export type WebhookQueueItem = {
@@ -896,7 +942,7 @@ export type WebhookQueueItem = {
 };
 
 /** Every webhook event type this SDK version knows. */
-export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.suspended" | "author.updated" | "author.trust_level_changed" | "author.action" | "queue_item.resolved" | "queue_item.action" | "queue_item.rejected" | "queue_item.allowed" | "campaign.paused" | "campaign.resumed" | "brand.blocked" | "brand.enabled" | "campaign_cluster.new" | "campaign_cluster.allowed" | "campaign_cluster.rejected" | "campaign.new_brand_name" | "campaign.new_website";
+export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.suspended" | "author.updated" | "author.trust_level_changed" | "author.action" | "queue_item.new" | "queue_item.resolved" | "queue_item.action" | "queue_item.rejected" | "queue_item.allowed" | "campaign.paused" | "campaign.resumed" | "brand.blocked" | "brand.enabled" | "campaign_cluster.new" | "campaign_cluster.allowed" | "campaign_cluster.rejected" | "campaign.new_brand_name" | "campaign.new_website";
 
 /**
  * A webhook event as delivered. Switch on `type` to narrow `data.object`.
@@ -905,7 +951,7 @@ export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.s
  * reach the `default` branch of the switch. Read them as
  * `UnknownWebhookEvent`.
  */
-export type WebhookEvent = AuthorBlockedEvent | AuthorUnblockedEvent | AuthorSuspendedEvent | AuthorUpdatedEvent | AuthorTrustLevelChangedEvent | AuthorActionEvent | QueueItemCompletedEvent | QueueItemActionEvent | QueueItemRejectedEvent | QueueItemAllowedEvent | CampaignPausedEvent | CampaignResumedEvent | BrandBlockedEvent | BrandEnabledEvent | CampaignClusterNewEvent | CampaignClusterAllowedEvent | CampaignClusterRejectedEvent | CampaignNewBrandNameEvent | CampaignNewWebsiteEvent;
+export type WebhookEvent = AuthorBlockedEvent | AuthorUnblockedEvent | AuthorSuspendedEvent | AuthorUpdatedEvent | AuthorTrustLevelChangedEvent | AuthorActionEvent | QueueItemNewEvent | QueueItemCompletedEvent | QueueItemActionEvent | QueueItemRejectedEvent | QueueItemAllowedEvent | CampaignPausedEvent | CampaignResumedEvent | BrandBlockedEvent | BrandEnabledEvent | CampaignClusterNewEvent | CampaignClusterAllowedEvent | CampaignClusterRejectedEvent | CampaignNewBrandNameEvent | CampaignNewWebsiteEvent;
 
 /** An event of a type this SDK version does not know. */
 export type UnknownWebhookEvent = {
@@ -931,6 +977,7 @@ export const WEBHOOK_EVENT_TYPES: readonly WebhookEventType[] = [
   "author.updated",
   "author.trust_level_changed",
   "author.action",
+  "queue_item.new",
   "queue_item.resolved",
   "queue_item.action",
   "queue_item.rejected",
