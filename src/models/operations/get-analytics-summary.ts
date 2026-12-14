@@ -136,23 +136,23 @@ export type PreviousPeriod = {
 
 export type FlagRateSpike = {
   /**
-   * How many times higher the recent flag rate is than the baseline, for example 2.4.
+   * How many times higher the flag rate of the spike day is than the usual rate, for example 2.4.
    */
   multiple: number;
   /**
-   * The flag rate in the last 2 days.
+   * The flag rate of the spike day: today or yesterday.
    */
   recentFlagRate: number;
   /**
-   * The flag rate in the 30 days before that.
+   * The usual flag rate: the median of the 28 days before the spike day.
    */
   baselineFlagRate: number;
   /**
-   * Flagged requests in the last 2 days.
+   * Flagged requests on the spike day.
    */
   recentFlagged: number;
   /**
-   * Requests in the last 2 days.
+   * Requests on the spike day.
    */
   recentRequests: number;
 };
@@ -182,7 +182,7 @@ export type GetAnalyticsSummaryResponse = {
    */
   pendingReview: number;
   /**
-   * Set when the flag rate of the last 2 days is at least 2 times the rate of the 30 days before, with at least 50 flagged requests. Null when there is no spike. Always for the full project: the range and channel do not change it.
+   * Set when today or yesterday flagged far more than usual: a flag rate far outside the last 28 days, at least 2 times the usual flagged count for that weekday, and at least 50 flagged requests. Today is checked first. Null when there is no spike. Always for the full project: the range and channel do not change it.
    */
   flagRateSpike: FlagRateSpike | null;
 };
