@@ -31,6 +31,8 @@ export const CreateWebhookEventTypeRequest = {
   CampaignClusterRejected: "CAMPAIGN_CLUSTER_REJECTED",
   CampaignNewBrandName: "CAMPAIGN_NEW_BRAND_NAME",
   CampaignNewWebsite: "CAMPAIGN_NEW_WEBSITE",
+  ContentRejected: "CONTENT_REJECTED",
+  ContentAllowed: "CONTENT_ALLOWED",
 } as const;
 export type CreateWebhookEventTypeRequest = ClosedEnum<
   typeof CreateWebhookEventTypeRequest
@@ -84,6 +86,8 @@ export const CreateWebhookEventTypeResponse = {
   CampaignClusterRejected: "CAMPAIGN_CLUSTER_REJECTED",
   CampaignNewBrandName: "CAMPAIGN_NEW_BRAND_NAME",
   CampaignNewWebsite: "CAMPAIGN_NEW_WEBSITE",
+  ContentRejected: "CONTENT_REJECTED",
+  ContentAllowed: "CONTENT_ALLOWED",
 } as const;
 export type CreateWebhookEventTypeResponse = OpenEnum<
   typeof CreateWebhookEventTypeResponse
