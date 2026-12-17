@@ -12,7 +12,7 @@ let value: UpdateWebhookResponse = {
   name: "<value>",
   url: "https://spanish-skeleton.name",
   eventTypes: [
-    "AUTHOR_UPDATED",
+    "AUTHOR_TRUST_LEVEL_CHANGED",
   ],
   payloadVersion: "V1",
   createdAt: "1732307785269",

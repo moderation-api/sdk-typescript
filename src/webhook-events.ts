@@ -138,6 +138,44 @@ export type QueueItemNewEvent = {
   };
 };
 
+export type ContentRejectedEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "content.rejected";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookQueueItemEvent;
+  };
+};
+
+export type ContentAllowedEvent = {
+  /**
+   * Stable event ID. Use this to dedupe retries.
+   */
+  id: string;
+  /**
+   * The event type.
+   */
+  type: "content.allowed";
+  api_version: "v2" | (string & {});
+  /**
+   * ISO 8601 timestamp of when the event was emitted.
+   */
+  created: string;
+  data: {
+    object: WebhookQueueItemEvent;
+  };
+};
+
 export type QueueItemCompletedEvent = {
   /**
    * Stable event ID. Use this to dedupe retries.
@@ -946,7 +984,7 @@ export type WebhookQueueItem = {
 };
 
 /** Every webhook event type this SDK version knows. */
-export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.suspended" | "author.updated" | "author.trust_level_changed" | "author.action" | "queue_item.new" | "queue_item.resolved" | "queue_item.action" | "queue_item.rejected" | "queue_item.allowed" | "campaign.paused" | "campaign.resumed" | "brand.blocked" | "brand.enabled" | "campaign_cluster.new" | "campaign_cluster.allowed" | "campaign_cluster.rejected" | "campaign.new_brand_name" | "campaign.new_website";
+export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.suspended" | "author.updated" | "author.trust_level_changed" | "author.action" | "queue_item.new" | "content.rejected" | "content.allowed" | "queue_item.resolved" | "queue_item.action" | "queue_item.rejected" | "queue_item.allowed" | "campaign.paused" | "campaign.resumed" | "brand.blocked" | "brand.enabled" | "campaign_cluster.new" | "campaign_cluster.allowed" | "campaign_cluster.rejected" | "campaign.new_brand_name" | "campaign.new_website";
 
 /**
  * A webhook event as delivered. Switch on `type` to narrow `data.object`.
@@ -955,7 +993,7 @@ export type WebhookEventType = "author.blocked" | "author.unblocked" | "author.s
  * reach the `default` branch of the switch. Read them as
  * `UnknownWebhookEvent`.
  */
-export type WebhookEvent = AuthorBlockedEvent | AuthorUnblockedEvent | AuthorSuspendedEvent | AuthorUpdatedEvent | AuthorTrustLevelChangedEvent | AuthorActionEvent | QueueItemNewEvent | QueueItemCompletedEvent | QueueItemActionEvent | QueueItemRejectedEvent | QueueItemAllowedEvent | CampaignPausedEvent | CampaignResumedEvent | BrandBlockedEvent | BrandEnabledEvent | CampaignClusterNewEvent | CampaignClusterAllowedEvent | CampaignClusterRejectedEvent | CampaignNewBrandNameEvent | CampaignNewWebsiteEvent;
+export type WebhookEvent = AuthorBlockedEvent | AuthorUnblockedEvent | AuthorSuspendedEvent | AuthorUpdatedEvent | AuthorTrustLevelChangedEvent | AuthorActionEvent | QueueItemNewEvent | ContentRejectedEvent | ContentAllowedEvent | QueueItemCompletedEvent | QueueItemActionEvent | QueueItemRejectedEvent | QueueItemAllowedEvent | CampaignPausedEvent | CampaignResumedEvent | BrandBlockedEvent | BrandEnabledEvent | CampaignClusterNewEvent | CampaignClusterAllowedEvent | CampaignClusterRejectedEvent | CampaignNewBrandNameEvent | CampaignNewWebsiteEvent;
 
 /** An event of a type this SDK version does not know. */
 export type UnknownWebhookEvent = {
@@ -982,6 +1020,8 @@ export const WEBHOOK_EVENT_TYPES: readonly WebhookEventType[] = [
   "author.trust_level_changed",
   "author.action",
   "queue_item.new",
+  "content.rejected",
+  "content.allowed",
   "queue_item.resolved",
   "queue_item.action",
   "queue_item.rejected",

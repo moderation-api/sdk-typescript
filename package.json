@@ -1,6 +1,6 @@
 {
   "name": "@moderation-api/sdk",
-  "version": "5.7.0",
+  "version": "5.8.0",
   "author": "Moderation API",
   "license": "Apache-2.0",
   "type": "module",

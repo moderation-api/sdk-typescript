@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 2331670b-5789-4489-85ed-fb316d2d6d7e
 management:
-  docChecksum: d15dc023c109c33b522f16c2e2df8454
+  docChecksum: 22d6bde300e0f176b224a1a7d38c0a7d
   docVersion: 1.1.0
   speakeasyVersion: internal
   generationVersion: internal
-  releaseVersion: 5.7.0
-  configChecksum: 6fcebc793c46509332c6b1ed4bf6a134
+  releaseVersion: 5.8.0
+  configChecksum: ae3460258979d4779eab51404af68b8b
   repoURL: https://github.com/moderation-api/sdk-typescript
   installationURL: https://github.com/moderation-api/sdk-typescript
   published: true
@@ -260,9 +260,9 @@ trackedFiles:
   docs/models/operations/create-rule-request.md:
     last_write_checksum: sha1:b5a5a4cf2d325118a44107ae6638a90b17a1e75c
   docs/models/operations/create-webhook-event-type-request.md:
-    last_write_checksum: sha1:4368b060ea1368c0653af2661ac261cd95564717
+    last_write_checksum: sha1:656cae38c0216e85249cad940cdccd008fbf0c2d
   docs/models/operations/create-webhook-event-type-response.md:
-    last_write_checksum: sha1:18ce79610515dea13fa0705af7355bfb68a8676b
+    last_write_checksum: sha1:699764f720729e0db7a0dc35871adbad7326abf0
   docs/models/operations/create-webhook-payload-version.md:
     last_write_checksum: sha1:011b9ab90ce0844ef9b1950bbda3ccac963e4b06
   docs/models/operations/create-webhook-request-body.md:
@@ -484,7 +484,7 @@ trackedFiles:
   docs/models/operations/get-rule-request.md:
     last_write_checksum: sha1:b21fcbef230a213fcb6c633885bf073f35779450
   docs/models/operations/get-webhook-event-type.md:
-    last_write_checksum: sha1:236471807cc97c4546ce8aa41ad079c0e9f706f3
+    last_write_checksum: sha1:47faa0a5adf25cece9657dca51febaaf0f1e24bf
   docs/models/operations/get-webhook-payload-version.md:
     last_write_checksum: sha1:d1b0b75f6b51b2bcdeb8553af6ac8741feae8332
   docs/models/operations/get-webhook-request.md:
@@ -608,7 +608,7 @@ trackedFiles:
   docs/models/operations/list-webhooks-data.md:
     last_write_checksum: sha1:0899c3acd464b123e334849fd9c6a1c98f1f6ecc
   docs/models/operations/list-webhooks-event-type.md:
-    last_write_checksum: sha1:56b9e1ff71c9303c05a787f457850ad483bb54a6
+    last_write_checksum: sha1:9de6f0af6cd95f079b415567f54bb958eca1c446
   docs/models/operations/list-webhooks-payload-version.md:
     last_write_checksum: sha1:96ac775d5025e05cd94afa91b7cab7ec6fab076a
   docs/models/operations/list-webhooks-request.md:
@@ -884,9 +884,9 @@ trackedFiles:
   docs/models/operations/update-rule-request.md:
     last_write_checksum: sha1:85b8b73fc101bb31d983e7cfc01985f96f628fae
   docs/models/operations/update-webhook-event-type-request.md:
-    last_write_checksum: sha1:5c8a15fa11abfc8187bf1aee88ec6b623e0b1b52
+    last_write_checksum: sha1:31a564b2290975d66460e6bbdc8d251eb0229ffc
   docs/models/operations/update-webhook-event-type-response.md:
-    last_write_checksum: sha1:40d88249be464477cbae39d5916c8b15080325fc
+    last_write_checksum: sha1:b2ee77bbfdeb6f12e8fe39759230aac38eb1a6a1
   docs/models/operations/update-webhook-payload-version.md:
     last_write_checksum: sha1:00808cb9d55ed6cba0bd409670d9971a7a633498
   docs/models/operations/update-webhook-request-body.md:
@@ -894,7 +894,7 @@ trackedFiles:
   docs/models/operations/update-webhook-request.md:
     last_write_checksum: sha1:56af8249d8cd6d4dfb38cbe06f45d589b00c57ae
   docs/models/operations/update-webhook-response.md:
-    last_write_checksum: sha1:44682937185e4188ba3b221aa8f3fd1cbfbeacf2
+    last_write_checksum: sha1:b7fe7fabb34548e419bc3c6b6fbbc3c0c4aaa145
   docs/models/operations/update-wordlist-request-body.md:
     last_write_checksum: sha1:f79acfda055a9c7a2f886593da3798cc1c69e309
   docs/models/operations/update-wordlist-request.md:
@@ -1070,9 +1070,9 @@ trackedFiles:
   examples/package.json:
     last_write_checksum: sha1:72d702bad23c84698d27164ca08d5f0ff931af65
   jsr.json:
-    last_write_checksum: sha1:b60f7bb6882f1fa1d2dbfc9243b0d66d3e66a211
+    last_write_checksum: sha1:9ce088b84084ebd9746adcdae380ca17fa364eb5
   package.json:
-    last_write_checksum: sha1:4db09a3e54804bf35aeb341680088ad95a0e8dea
+    last_write_checksum: sha1:936d380e9c86b6aba0fcaa00fd915a09e474fca2
   src/core.ts:
     last_write_checksum: sha1:72b4c09e9228c63a9cc3335baa0ae5be47c2bc9c
   src/funcs/account-retrieve.ts:
@@ -1252,7 +1252,7 @@ trackedFiles:
   src/lib/base64.ts:
     last_write_checksum: sha1:8c94164f2f78e6041c853186fa01f659591f5913
   src/lib/config.ts:
-    last_write_checksum: sha1:44b39bc267c4a1d864690fde9a4cf64e6e36921c
+    last_write_checksum: sha1:d2162ff75302c1e1f3213e04c0f25674a557effa
   src/lib/encodings.ts:
     last_write_checksum: sha1:4481b2a380f8a16856ef92c66fb370299f56d135
   src/lib/env.ts:
@@ -1350,7 +1350,7 @@ trackedFiles:
   src/models/operations/create-rule.ts:
     last_write_checksum: sha1:bc611507113fc6f4cae7469a8d2b806cabfde15e
   src/models/operations/create-webhook.ts:
-    last_write_checksum: sha1:ae6d7fbc041df4411224f712bd93ecfea5ea3fad
+    last_write_checksum: sha1:b8f68a55cb0a4ad33674c0522ec40cf6240d9d92
   src/models/operations/create-wordlist.ts:
     last_write_checksum: sha1:51ab65f72a941b720e3c09808f844ddaeb261523
   src/models/operations/delete-action.ts:
@@ -1420,7 +1420,7 @@ trackedFiles:
   src/models/operations/get-webhook-secret.ts:
     last_write_checksum: sha1:f7e699d5bec632436ea4ab03b71793c534353647
   src/models/operations/get-webhook.ts:
-    last_write_checksum: sha1:402499a6cdc644dce89f040d69b3ef6093f83a52
+    last_write_checksum: sha1:4ce2f099cc9e9903bc22d984cd5734001c6fa9d0
   src/models/operations/get-wordlist-embedding-status.ts:
     last_write_checksum: sha1:55e32cbf1d736b068f7a8d861ae980b3a6bdf727
   src/models/operations/get-wordlist.ts:
@@ -1446,7 +1446,7 @@ trackedFiles:
   src/models/operations/list-rules.ts:
     last_write_checksum: sha1:fdf5bdb58a245c8eedca2bd4067226f23eac1336
   src/models/operations/list-webhooks.ts:
-    last_write_checksum: sha1:f7a59dabc0ba27329576cfb37db0eba4034e19f7
+    last_write_checksum: sha1:367c1f772221a20980c6409956643766a373ba88
   src/models/operations/list-wordlists.ts:
     last_write_checksum: sha1:9ac9dc22488a6c34c99dcf4180b08406986c8152
   src/models/operations/reject-content.ts:
@@ -1488,7 +1488,7 @@ trackedFiles:
   src/models/operations/update-rule.ts:
     last_write_checksum: sha1:71e1fe98fd72b0824f9d7229954ac78c77254c9d
   src/models/operations/update-webhook.ts:
-    last_write_checksum: sha1:b70df972cd005c9444ef73b3ce8e3d92f8264bf5
+    last_write_checksum: sha1:da613cb481974d7e78e832b96356452d2359a97c
   src/models/operations/update-wordlist.ts:
     last_write_checksum: sha1:3076b032c3d4c8bc51c638a53f67a3314eea96ca
   src/models/operations/upgrade-channel-policy.ts:

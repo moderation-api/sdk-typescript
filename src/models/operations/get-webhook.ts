@@ -42,6 +42,8 @@ export const GetWebhookEventType = {
   CampaignClusterRejected: "CAMPAIGN_CLUSTER_REJECTED",
   CampaignNewBrandName: "CAMPAIGN_NEW_BRAND_NAME",
   CampaignNewWebsite: "CAMPAIGN_NEW_WEBSITE",
+  ContentRejected: "CONTENT_REJECTED",
+  ContentAllowed: "CONTENT_ALLOWED",
 } as const;
 export type GetWebhookEventType = OpenEnum<typeof GetWebhookEventType>;
 
